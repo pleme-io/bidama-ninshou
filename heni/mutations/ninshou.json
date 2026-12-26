@@ -1,0 +1,11 @@
+[
+{"name":"another site may ask","file":"ninshou.b","find":"if header(req, \"origin\") != g[:door][:origin]","replace":"if false"},
+{"name":"off is allowed in public","file":"ninshou.b","find":"elsif public and mode == \"off\"","replace":"elsif false"},
+{"name":"a proxy needs no secret","file":"ninshou.b","find":"same?(digest_hex(\"sha256\", said), digest_hex(\"sha256\", known))","replace":"true"},
+{"name":"a stranger passes the posture","file":"ninshou.b","find":"if who != nil or ours or open?(path)","replace":"if true"},
+{"name":"mail always brings a person back","file":"ninshou.b","find":"if person != nil and g[:mail_back]","replace":"if person != nil"},
+{"name":"letters are never held back","file":"ninshou.b","find":"if valid and may(address) and may(\"everyone\")","replace":"if valid"},
+{"name":"a wrong try is not counted","file":"ninshou.b","find":"    strike(\"door\")","replace":"    nil"},
+{"name":"signing out everywhere asks no proof","file":"ninshou.b","find":"if not fresh?(g[:door], who, clock())","replace":"if false"},
+{"name":"an old session stays after a new proof","file":"ninshou.b","find":"      leave(g[:door], before)","replace":"      nil"}
+]

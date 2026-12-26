@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "bluefile_b3": "b3:2ec460b2a7b207a08c25ccae38de84e84608c965e17e814b82b4b6d9645ca3c1",
+  "manifest": {
+    "schema": 1,
+    "name": "bidama-ninshou",
+    "version": "0.1.0",
+    "needs": {},
+    "when": "anytime",
+    "sources": {
+      "bidama-burauza": {
+        "url": "github:pleme-io/bidama-burauza",
+        "dir": "bidamas"
+      },
+      "bidama-eigyou": {
+        "url": "github:pleme-io/bidama-eigyou",
+        "dir": "bidamas"
+      },
+      "bidama-kyoujin": {
+        "url": "github:pleme-io/bidama-kyoujin",
+        "dir": "bidamas"
+      },
+      "bidama-shomei": {
+        "url": "github:pleme-io/bidama-shomei",
+        "dir": "bidamas"
+      },
+      "bidama-tsukiawase": {
+        "url": "github:pleme-io/bidama-tsukiawase",
+        "dir": "bidamas"
+      },
+      "bidama-tsuuchi": {
+        "url": "github:pleme-io/bidama-tsuuchi",
+        "dir": "bidamas"
+      }
+    },
+    "packages": [
+      "bidamas",
+      "spec"
+    ],
+    "runs": {},
+    "tools": [
+      "chromium",
+      "curl",
+      "dejavu_fonts"
+    ],
+    "tool_platforms": {
+      "chromium": [
+        "linux"
+      ],
+      "dejavu_fonts": [
+        "linux"
+      ]
+    },
+    "checks": {
+      "heni-mutations": {
+        "file": "gen/heni-gate.b",
+        "inputs": [
+          "bidamas",
+          "heni"
+        ],
+        "stage": "ci"
+      },
+      "spec": {
+        "file": "spec/check.b",
+        "inputs": [
+          "bidamas",
+          "spec",
+          "tests"
+        ],
+        "stage": "push"
+      },
+      "walk": {
+        "file": "tests/walk.b",
+        "inputs": [
+          "apps",
+          "bidamas",
+          "tests"
+        ],
+        "stage": "ci"
+      }
+    },
+    "apps": {
+      "ninshou-demo": {
+        "file": "apps/ninshou-demo.b"
+      }
+    },
+    "catalog": "bidamas/CATALOG.md",
+    "coverage": "gen/test-beside.b"
+  },
+  "sources": {
+    "bidama-burauza": {
+      "url": "github:pleme-io/bidama-burauza",
+      "rev": "e46cbe504eeead63c1a8715c0a00103acc0c295c",
+      "narHash": "sha256-cUjQP5F2vI887rDIawNfMJ63Kzodix4rNHGgbnuzFoE=",
+      "storePath": "/nix/store/q5cv7n8rj0ppazm2j9nf2pml1l92x0ag-source"
+    },
+    "bidama-eigyou": {
+      "url": "github:pleme-io/bidama-eigyou",
+      "rev": "223882ab2454df54f304dca648b6f918162aeba3",
+      "narHash": "sha256-Br3BYiixaAMzmOR1HZFCgRGLkRUTYHmYtDF9QHvqhco=",
+      "storePath": "/nix/store/dwzzirqsmf5ndlhbmwafkjim6xixdnvb-source"
+    },
+    "bidama-kyoujin": {
+      "url": "github:pleme-io/bidama-kyoujin",
+      "rev": "13a5bfcd07b371f89985c7dd7fce6ad78c8de1b5",
+      "narHash": "sha256-IDliU8sbdJ4n0QNG6Pi+D16avRMF9EYG095UGrxS6hQ=",
+      "storePath": "/nix/store/vga9ifcnph58jccv2mf6p5jl0ccpqhn4-source"
+    },
+    "bidama-shomei": {
+      "url": "github:pleme-io/bidama-shomei",
+      "rev": "c5fbd959a8ed29bffb1741a4b621fc5ef8a1d2be",
+      "narHash": "sha256-+LLHWoWEacrYdSTTHdatc6+zk/nkV+uvQsh/3oXOuWQ=",
+      "storePath": "/nix/store/ypg7ifk2x7l42nrskld158kh5fn0xay6-source"
+    },
+    "bidama-tsukiawase": {
+      "url": "github:pleme-io/bidama-tsukiawase",
+      "rev": "055184c59fe185754ff6a6e0608a9a7b6deaca20",
+      "narHash": "sha256-S7EwRUAQ0yv3cmM8C0Bvg+s4+2Ig9V1fpRRKyRs8vTQ=",
+      "storePath": "/nix/store/gw22l4a4kpgq4dfpyvwrxfpwq88r88as-source"
+    },
+    "bidama-tsuuchi": {
+      "url": "github:pleme-io/bidama-tsuuchi",
+      "rev": "256fc7868df32441cf474e0a92d585b4c8ae487c",
+      "narHash": "sha256-XEsvGuRoNTY7rY19rLJwWHnTzV7Ka+g0WVS8+GGKLC0=",
+      "storePath": "/nix/store/zkc1rim2s5zpg0vkj9yg3hri7rs27wxj-source"
+    }
+  }
+}

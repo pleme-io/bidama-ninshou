@@ -1,0 +1,12 @@
+[
+{"name":"an invite works after its end","file":"kaiin.b","find":"if found.nil? or found[\"ends\"] <= now","replace":"if found.nil?"},
+{"name":"an answer opens the door again","file":"kaiin.b","find":"if not first_to?(door, digest_of(challenge), now + minutes(3))","replace":"if false"},
+{"name":"a session outlives its key","file":"kaiin.b","find":"if person != nil and key != nil","replace":"if person != nil"},
+{"name":"a session never ends","file":"kaiin.b","find":"now < session[\"ends\"] and ","replace":""},
+{"name":"a risky step needs no fresh proof","file":"kaiin.b","find":"if not fresh?(door, who, now)","replace":"if false"},
+{"name":"the last device may go","file":"kaiin.b","find":"if size(mine) == 1","replace":"if false"},
+{"name":"a backup code works twice","file":"kaiin.b","find":"found = take_once(door, \"backups\", digest_of(plain(code)))","replace":"found = held(door, \"backups\", digest_of(plain(code)))"},
+{"name":"backup codes are always on","file":"kaiin.b","find":"if not door[:policy][:backup]","replace":"if false"},
+{"name":"a recovered person keeps the lost device","file":"kaiin.b","find":"    map((k) -> drop_one(door, \"keys\", k[0]), before)\n","replace":""},
+{"name":"a broken file reads as nothing","file":"kaiin.b","find":"    raise(:unreadable, \"a file of the door cannot be read\")","replace":"    nil"}
+]

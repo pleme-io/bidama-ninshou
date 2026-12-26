@@ -1,0 +1,11 @@
+[
+{"name":"another address is believed","file":"pasukii.b","find":"if said[\"origin\"] != asks[:origin] or said[\"crossOrigin\"] == true","replace":"if false"},
+{"name":"a framed page is believed","file":"pasukii.b","find":" or said[\"crossOrigin\"] == true","replace":""},
+{"name":"an old question is taken","file":"pasukii.b","find":"(to_int(parts[1]) or 0) > now","replace":"now >= 0"},
+{"name":"a holder need not be checked","file":"pasukii.b","find":"if not told[:there] or not told[:checked]","replace":"if not told[:there]"},
+{"name":"a signature is not checked","file":"pasukii.b","find":"if not signed?(h[:signed], given, credential[:public])","replace":"if false"},
+{"name":"another page's device is believed","file":"pasukii.b","find":"if told[:host] != digest_hex(\"sha256\", host_of(asks[:origin]))","replace":"if false"},
+{"name":"a copied key is let in","file":"pasukii.b","find":"now_at <= credential[:counter]","replace":"false"},
+{"name":"any kind of key is taken","file":"pasukii.b","find":"slice_of(bytes, 42, 3) != key_middle","replace":"false"},
+{"name":"a question of another page is taken","file":"pasukii.b","find":"same?(mac(body, seal, :sha256), parts[3]) and","replace":"true and"}
+]
