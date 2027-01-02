@@ -18,10 +18,16 @@ use("retsu", %i[first last size])
 use("tsuuchi", %i[channel deliver parse send_mail])
 use("tsuuchi/posuto", %i[opened_at taken])
 
+@doc """
+ports: The ports of this test.
+"""
 def ports()
   {door: 28490, post: 28491}
 end
 
+@doc """
+base: The address of the door.
+"""
 def base()
   "http://localhost:#{ports[:door]}"
 end
@@ -37,6 +43,9 @@ def letters(file)
   end
 end
 
+@doc """
+postbox: Takes letters in, and keeps them in a file.
+"""
 def postbox(box, file, held)
   got = map(
     fn(text)
@@ -53,6 +62,9 @@ def postbox(box, file, held)
   postbox(box, file, all)
 end
 
+@doc """
+main: Runs the postbox when this file is started as one.
+"""
 def main()
   if argv != [] and argv[0] == "postbox"
     box = opened_at(to_int(argv[1]))
@@ -61,10 +73,16 @@ def main()
   end
 end
 
+@doc """
+here: A path inside the repository.
+"""
 def here(path)
   path_join(getenv("GEN_ROOT", "."), path)
 end
 
+@doc """
+up?: Whether something listens on a port.
+"""
 def up?(port)
   conn = tcp_connect("127.0.0.1:#{port}", 500) rescue nil
   if not conn.nil?
@@ -73,6 +91,9 @@ def up?(port)
   end
 end
 
+@doc """
+place: Starts the door and the postbox in a directory of their own.
+"""
 def place()
   dir = temp_dir("walk")
   file = path_join(dir, "letters")
@@ -119,12 +140,18 @@ def place()
   p
 end
 
+@doc """
+left: Closes the devices, stops the processes and removes the directory.
+"""
 def left(p)
   map(closed, cell_get(p[:devices]))
   map((pid) -> exec_capture("kill", pid), p[:pids])
   rm_rf(p[:dir])
 end
 
+@doc """
+a_device: A new browser that can keep passkeys.
+"""
 def a_device(p)
   n = size(cell_get(p[:devices]))
   t = started(%w[chromium --no-sandbox], path_join(p[:dir], "device-#{n}"), {})
@@ -132,6 +159,9 @@ def a_device(p)
   merge(t, {keeper: device(t)})
 end
 
+@doc """
+mailed: The letter with this subject, when it has arrived.
+"""
 def mailed(p, subject)
   ch = channel({host: "127.0.0.1", port: ports[:post], kept: "none"})
   found = waited(
@@ -150,6 +180,9 @@ def mailed(p, subject)
   found
 end
 
+@doc """
+link_in: The link that lets a person in, found in a letter.
+"""
 def link_in(text)
   first(
     filter(
@@ -159,19 +192,31 @@ def link_in(text)
   )
 end
 
+@doc """
+quoted: A text as JavaScript writes it.
+"""
 def quoted(text)
   json_stringify(text)
 end
 
+@doc """
+in_seam: The part of a page that belongs to a seam.
+"""
 def in_seam(seam, rest)
   "document.querySelector('[data-seam=#{seam}] #{rest}')"
 end
 
+@doc """
+press: Presses a button, as a person does.
+"""
 def press(t, seam, does)
   told(t, "Page.bringToFront", {})
   shows(t, "#{in_seam(seam, "[data-seam=do][data-value=\"#{does}\"]")}.click()")
 end
 
+@doc """
+type_in: Types into a field.
+"""
 def type_in(t, name, text)
   shows(
     t,
@@ -179,6 +224,9 @@ def type_in(t, name, text)
   )
 end
 
+@doc """
+says: Waits until a seam's status says a text.
+"""
 def says(t, seam, part)
   settles(
     t,
@@ -187,6 +235,9 @@ def says(t, seam, part)
   )
 end
 
+@doc """
+part_shown: Waits until a part of the page is shown.
+"""
 def part_shown(t, part)
   settles(
     t,
@@ -195,6 +246,9 @@ def part_shown(t, part)
   )
 end
 
+@doc """
+part_hidden: Waits until a part of the page is hidden.
+"""
 def part_hidden(t, part)
   settles(
     t,
@@ -203,18 +257,30 @@ def part_hidden(t, part)
   )
 end
 
+@doc """
+is_in: Waits until the page knows this person.
+"""
 def is_in(t, who)
   settles(t, "fetch('/me').then(r=>r.json()).then(v=>v.name||null)", who)
 end
 
+@doc """
+is_out: Waits until the page knows nobody.
+"""
 def is_out(t)
   settles(t, "fetch('/me').then(r=>r.status)", 401)
 end
 
+@doc """
+devices_listed: Waits until this many devices are listed.
+"""
 def devices_listed(t, n)
   settles(t, "document.querySelectorAll('[data-seam=devices] li').length", n)
 end
 
+@doc """
+passkeys: The passkeys a browser keeps.
+"""
 def passkeys(t)
   get(
     told(t, "WebAuthn.getCredentials", {authenticatorId: t[:keeper]}),
@@ -222,6 +288,9 @@ def passkeys(t)
   )
 end
 
+@doc """
+joined: A person who joined by letter and passkey.
+"""
 def joined(p, name, mail)
   t = a_device(p)
   go(t, "#{base}/")
@@ -237,6 +306,9 @@ def joined(p, name, mail)
   [t, link]
 end
 
+@doc """
+walked: Runs a walk in a place of its own, and clears it after.
+"""
 def walked(f)
   p = place
   begin

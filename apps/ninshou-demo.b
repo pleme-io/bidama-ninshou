@@ -48,6 +48,9 @@ def settings()
   }
 end
 
+@doc """
+screen: The demo's page.
+"""
 def screen(g)
   page(
     {
@@ -69,6 +72,9 @@ def screen(g)
   )
 end
 
+@doc """
+given_by: The door with its settings, its limits and its letters.
+"""
 def given_by(set, tries, letters)
   d = set[:door]
   clock = () -> now_ms
@@ -92,6 +98,9 @@ def given_by(set, tries, letters)
   )
 end
 
+@doc """
+answered: The demo's answer to a request.
+"""
 def answered(set, tries, letters, req)
   g = given_by(set, tries, letters)
   site = router(
@@ -133,6 +142,9 @@ def answered(set, tries, letters, req)
   handle(req)
 end
 
+@doc """
+main: Serves the demo, or prints an invitation.
+"""
 def main()
   set = settei::read("ninshou", settings)
   checked_mode(set[:auth][:mode], set[:auth][:public])
